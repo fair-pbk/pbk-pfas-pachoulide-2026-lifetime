@@ -1,0 +1,485 @@
+function f_BW(age, BW_birth)
+    BW_birth + 4.47*age - 0.093*age^2 + 0.00061*age^3
+end
+
+model pbk_pfas_pachoulide_2026()
+
+  // Unit definitions:
+  unit time_unit = DAY;
+  unit day = 8.64e4 second;
+  unit substance = MicroGM;
+  unit microg = 1e-6 gram;
+  unit microg_kg = 1e-6 gram / 1e3 gram;
+  unit volume = L;
+  unit kg = 1e3 gram;
+  unit L = litre;
+  unit UNITLESS = dimensionless;
+  unit L_per_day = litre / 8.64e4 second;
+  unit microg_per_L = 1e-6 gram / litre;
+  unit microg_per_day = 1e-6 gram / 8.64e4 second;
+  unit microg_per_day_per_L = 1e-6 gram / (8.64e4 second * litre);
+  unit g = gram;
+  unit per_day = 1 / 8.64e4 second ;
+  unit DAY = 86400 second;
+  unit MicroGM = 1e-6 gram;
+  unit L_PER_DAY = litre / 86400 second;
+  unit MicroGM_PER_L = 1e-6 gram / litre;
+  unit MicroGM_PER_DAY = 1e-6 gram / 86400 second;
+
+  // Parameter definitions
+  AgeRef = 30         # reference age [yr]
+  AgeInit = 30        # age at start of simulation [yr]
+  Age = AgeInit       # age during simulation [yr]
+  Age' = 1/365        # Age increase [yr/d]
+
+  BWRef = 64.42       # reference body weight [kg]
+  BWBirth = 3.68      # nominal body weight at birth (of population) [kg]
+  deltaBW := BWRef / f_BW(AgeRef, BWBirth)  # individual deviation of nominal BW [-]
+  BW := deltaBW * f_BW(Age, BWBirth)        # body weight during simulation [kg]
+
+  QC = 5388.262    # cardiac output; L/d
+  HCT = 0.3645      # hematocrit 
+
+  # Compartment volume fractions
+  VIntestine_lumenc = 0.038     # Intenstinal lumen volume fraction; L/kg bw
+  VIntestine_tissuec = 0.014    # Intenstinal tissue volume fraction; L/kg bw  
+  VLiverc = 0.0248;             # Total liver tissue volume fraction; L/ kg bw
+  VLiver_icc = 0.835            # Fractional volume of intraceullar space
+  VLiver_ecc = 0.161            # Fractional volume of extraceullar space  
+  VBrainc := 1.45/BW;           # Total brain tissue volume fraction; L/ kg bw
+  VBloodc = 0.0761;            # Total blood volume fraction; L/ kg bw
+  VKidneyc = 0.00421;          # Total kidney tissue volume fraction; L/ kg bw
+  VAdiposec = 0.34268               # Total adipose tissue volume fraction; L/ kg bw
+  VKidney_proximal_tubulec = 0.398 # Volume fraction of proximal tubule with respect to kidney volume; [-]
+  VKidney_proximal_tubule_tissuec = 0.53853 # Volume fraction of proximal tubule tissue with respect to proximal tubule volume; [-]
+  VKidney_proximal_tubule_lumenc = 0.403 # Volume fraction of proximal tubule tissue with respect to proximal tubule volume; [-]
+  VKidney_rest_lumenc = 0.283 # Volume fraction of rest kidney lumen rest kidney volume; [-]
+  
+  MAc = 1.4876 # Adispose mass fraction 
+  
+  # Compartment volumes
+  VIntestine_lumen := VIntestine_lumenc*BW      # Intenstinal lumen volume; L
+  VIntestine_tissue := VIntestine_tissuec*BW    # Intenstinal tissue volume; L
+  VKidney := VKidneyc*BW;                       # Total kidney tissue volume; L
+  VKidney_proximal_tubule := VKidney_proximal_tubulec * VKidney # Proximal tubule volume; L volume; L
+  VKidney_proximal_tubule_tissue := VKidney_proximal_tubule * VKidney_proximal_tubule_tissuec; # Proximal tubule tissue volume; L
+  VKidney_proximal_tubule_lumen := VKidney_proximal_tubule * VKidney_proximal_tubule_lumenc; # proximal tubule lumen volume; L
+  VKidney_rest_lumen := (VKidney - VKidney_proximal_tubule) * VKidney_rest_lumenc; # Rest kidney lumen volume; L
+  VKidney_rest_tissue := VKidney - VKidney_proximal_tubule_tissue - VKidney_proximal_tubule_lumen - VKidney_rest_lumen; # Rest kidney tissue volume; L
+  VLiver := VLiverc*BW;
+  VLiver_extracellular := VLiver*VLiver_ecc
+  VLiver_intracellular := VLiver*VLiver_icc
+  VAdipose := VAdiposec*BW/0.9 + MAc/0.9;
+  VPlasma := VBloodc*(1 - HCT)*BW;
+
+  Vtotc = 0.96    # Fraction of body weight that contributes to distribution of the compoun; L/kg
+  VRest := Vtotc * BW - (VIntestine_tissue + VLiver + VKidney + VAdipose + VPlasma);
+
+  # Perfusions
+  QAdiposec := (VAdiposec/0.2)*0.052;
+  QAdipose := (QAdiposec/0.96)*QC;
+  QIntestinec := (VIntestine_tissuec/0.014)*0.144;
+  QIntestine := (QIntestinec/0.96)*QC;
+  QLiverc := (VLiverc/0.0247)*0.065;
+  QLiver := (QLiverc/0.96)*QC;
+  QKidneyc := (VKidneyc/0.00421)*0.196;
+  QKidney := (QKidneyc/0.96)*QC;
+  QRest := QC - (QAdipose + QIntestine + QKidney + QLiver);
+
+  # Partition coefficients 
+  PIntestinec = 85.19237
+  PIntestine := PIntestinec*fup
+  PKidneyc = 127.5257
+  PKidney := PKidneyc * fup
+  PLiverc = 99.62328
+  PLiver := PLiverc * fup
+  PAdiposec = 237.3131
+  PAdipose := PAdiposec * fup
+  PRestc = 105.3605
+  PRest := PRestc * fup
+
+  # Generic physiological parameters
+  GFR = 182.5913; # L/d
+  kfe = 3.36 # /d  
+  CL_menses = 0.0008561644; # Clearance via mentruation; L/d
+  PMR_PTL = 47.61905     # plasma to proximal tubule lumen albumin ratio ; assuming the ratio stays constant when albumin serum concentration fluctuates
+  PMR_L_ec = 2.150538    # plasma to liver albumin ratio ; assuming the ratio stays constant when albumin serum concentration fluctuates
+  PMR_PT_ec = 2.150538   # plasma to liver albumin ratio ; assuming the ratio stays constant when albumin serum concentration fluctuates
+  QTubule := 0.36*GFR; # L/d
+  QUrine := 0.022*BW; # L/d
+
+  # fraction unbound in plasma
+  fup = 0.000518
+  fu_PTL := PMR_PTL*fup/(1 + ((PMR_PTL-1)*fup))       # proximal tubule lumen
+  fu_L_ec := PMR_L_ec*fup/(1 + ((PMR_L_ec-1)*fup))    # liver extracellular space
+  fu_PT_ec := PMR_PT_ec*fup/(1 + ((PMR_PT_ec-1)*fup)) # proximal tubule extracellular space
+    
+  # Transporters
+
+  # Intestinal surface area
+  SA_SIc = 1099.557 # cm2/kg bw
+  SA_SI := SA_SIc * BW # cm2
+
+  # Passive transport
+  Papp_SI = 0.227637688 # cm/d 
+  CL_I_passive := Papp_SI * SA_SI / 1000 # L/d
+
+  # Active transport
+  CL_OATP2B1_Ic = 5748.805 # L/d/kg tissue
+  CL_OATP2B1_I := CL_OATP2B1_Ic * VIntestine_lumen # L/d
+
+  # Intestinal net uptake 
+  CL_I := CL_I_passive + CL_OATP2B1_I
+
+  # Liver transporters
+  CL_OATP1B1c = 26033.85 # L/d/kg tissue
+  CL_OATP1B1 := CL_OATP1B1c * VLiver_intracellular * fu_L_ec # L/d
+  
+  CL_OATP1B3c = 1502.675 # L/d/kg tissue
+  CL_OATP1B3 := CL_OATP1B3c * VLiver_intracellular * fu_L_ec # L/d
+
+  CL_OATP2B1_Lc = 2468.817 # L/d/kg tissue
+  CL_OATP2B1_L:= CL_OATP2B1_Lc * VLiver_intracellular * fu_L_ec # L/d
+
+  CL_NTCPc = 3924.124 # L/d/kg tissue
+  CL_NTCP := CL_NTCPc * VLiver_intracellular * fu_L_ec # L/d
+
+  CL_BSEPc = 5.201182 # L/d/kg tissue
+  CL_excretion_L := CL_BSEPc * VLiver_intracellular # L/d
+
+  # Net liver transport
+  CL_L := CL_OATP1B1 + CL_OATP1B3 + CL_OATP2B1_L + CL_NTCP # L/d
+
+  # Kidney 
+  CL_OAT3c = 21286.7 # L/d/kg tissue
+  CL_OAT3 := CL_OAT3c *VKidney_proximal_tubule*fu_PT_ec # L/d 
+
+  CL_OAT1c = 15649.13 # L/d/kg tissue
+  CL_OAT1 := CL_OAT1c *VKidney_proximal_tubule*fu_PT_ec # L/d 
+
+  CL_OAT4c = 1114026 # L/d/kg tissue 
+  CL_OAT4 := CL_OAT4c *VKidney_proximal_tubule*fu_PTL # L/d  
+  
+  CL_reabsorption := piecewise(CL_OAT4 - CL_OAT1 - CL_OAT3, CL_OAT4 - CL_OAT1 - CL_OAT3 > 0, 0) 
+
+  // Compartments and Compartment initializations:
+  compartment Intestine_lumen := VIntestine_lumen;
+  compartment Intestine_tissue := VIntestine_tissue;
+  compartment Liver_extracellular := VLiver_extracellular;
+  compartment Liver_intracellular := VLiver_intracellular;
+  compartment Plasma := VPlasma;
+  compartment Kidney_proximal_tubule_tissue := VKidney_proximal_tubule_tissue;
+  compartment Kidney_proximal_tubule_lumen := VKidney_proximal_tubule_lumen; 
+  compartment Kidney_rest_tissue := VKidney_rest_tissue;  
+  compartment Kidney_rest_lumen := VKidney_rest_lumen
+  compartment Adipose := VAdipose;
+  compartment Rest := VRest;
+  compartment Feces = 1;  
+  compartment Urine = 1;  
+  compartment Menstrual = 1;
+ 
+  // Species and Species initializations:
+  substanceOnly species AIntestine_lumen in Intestine_lumen = 0 
+  substanceOnly species AIntestine_tissue in Intestine_tissue = 0
+  substanceOnly species ALiver_extracellular in Liver_extracellular = 0
+  substanceOnly species ALiver_intracellular in Liver_intracellular = 0  
+  substanceOnly species APlasma in Plasma = 0
+  substanceOnly species AKidney_proximal_tubule_tissue in Kidney_proximal_tubule_tissue = 0  
+  substanceOnly species AKidney_proximal_tubule_lumen in Kidney_proximal_tubule_lumen = 0  
+  substanceOnly species AKidney_rest_tissue in Kidney_rest_tissue = 0
+  substanceOnly species AKidney_rest_lumen in Kidney_rest_lumen = 0
+  substanceOnly species AAdipose in Adipose = 0
+  substanceOnly species ARest in Rest = 0
+  substanceOnly species AFeces in Feces = 0  
+  substanceOnly species AUrine in Urine = 0  
+  substanceOnly species AMenstrual in Menstrual = 0  
+  
+  // Reactions:
+  J1_: AIntestine_lumen                   -> AIntestine_tissue; CL_I * AIntestine_lumen / VIntestine_lumen
+  J2_: AIntestine_tissue                  -> ALiver_extracellular; QIntestine * (AIntestine_tissue / VIntestine_tissue / PIntestine); 
+  J3_: ALiver_extracellular               -> ALiver_intracellular; CL_L * (ALiver_extracellular / VLiver_extracellular);
+  J4_: ALiver_intracellular               -> AIntestine_lumen; CL_excretion_L * (ALiver_intracellular / VLiver_intracellular);
+  J5_: ALiver_extracellular               -> APlasma; (QIntestine + QLiver)*(ALiver_extracellular/VLiver_extracellular/PLiver);
+  J6_: APlasma                            -> ALiver_extracellular; QLiver*(APlasma/VPlasma);
+  J7_: APlasma                            -> AIntestine_tissue; QIntestine*(APlasma/VPlasma);
+  J8_: APlasma                            -> AKidney_proximal_tubule_tissue; QKidney*(APlasma/VPlasma);
+  J9_: APlasma                            -> AAdipose; QAdipose*(APlasma/VPlasma);
+  J10_: APlasma                           -> ARest; QRest*(APlasma/VPlasma);
+  J11_: APlasma                           -> AKidney_proximal_tubule_lumen; GFR*(APlasma/VPlasma)*fup;
+  J12_: AAdipose                          -> APlasma; QAdipose*(AAdipose/VAdipose/PAdipose);
+  J13_: ARest                             -> APlasma; QRest*(ARest/VRest/PRest);
+  J14_: AKidney_rest_tissue               -> APlasma; QKidney*(AKidney_rest_tissue/VKidney_rest_tissue/PKidney);
+  J15_: AKidney_proximal_tubule_tissue    -> AKidney_rest_tissue; QKidney*(AKidney_proximal_tubule_tissue/VKidney_proximal_tubule_tissue);
+  J16_: AKidney_proximal_tubule_lumen     -> AKidney_rest_lumen; QTubule*(AKidney_proximal_tubule_lumen/VKidney_proximal_tubule_lumen);
+  J17_: AKidney_proximal_tubule_lumen     -> AKidney_proximal_tubule_tissue; CL_reabsorption * AKidney_proximal_tubule_lumen / VKidney_proximal_tubule_lumen;
+  J18_: AIntestine_lumen                  -> AFeces; kfe*AIntestine_lumen;
+  J19_: AKidney_rest_lumen                -> AUrine; QUrine*(AKidney_rest_lumen/VKidney_rest_lumen);
+  J20_: APlasma                           -> AMenstrual; CL_menses*(APlasma/VPlasma);
+
+  // Display Names:
+  
+  #Intestine_lumen                  is "intestine lumen";
+  #Intestine_tissue                 is "intestine tissue";
+  #Liver_extracellular              is "liver extracellular";
+  #Liver_intracellular              is "liver intracellular";
+  #Plasma                           is "plasma";
+  #Kidney_proximal_tubule_tissue    is "kidney proximal tubule tissue";
+  #Kidney_proximal_tubule_lumen     is "kidney proximal tubule lumen";
+  #Kidney_rest_tissue               is "kidney rest of kidney tissue";
+  #Kidney_rest_lumen                is "kidney rest of kidney lumen";
+  #Adipose                          is "adipose";
+  #Rest                             is "restbody";
+  #Feces                            is "feces";
+  #Urine                            is "urine";
+  #Menstrual                        is "menstrual plasma";
+
+  #AIntestine_lumen                 is "amount of chemical in intestinal lumen";
+  #AIntestine_tissue                is "amount of chemical in intestinal tissue";
+  #ALiver_extracellular             is "amount of chemical in liver extracellular";
+  #ALiver_intracellular             is "amount of chemical in liver intracellular";
+  #APlasma                          is "amount of chemical in plasma";
+  #AKidney_proximal_tubule_tissue   is "amount of chemical in kidney tubule tissue";
+  #AKidney_proximal_tubule_lumen    is "amount of chemical in kidney tubule lumen";
+  #AKidney_rest_tissue              is "amount of chemical in rest kidney tissue";
+  #AKidney_rest_lumen               is "amount of chemical in rest kidney lumen";
+  #AAdipose                         is "amount of chemical in adipose";
+  #ARest                            is "amount of chemical in restbody";
+  #AFeces                           is "cumulative amount of chemical in feces";
+  #AUrine                           is "cumulative amount of chemical in urine";
+  #AMenstrual                       is "cumulative amount of chemical in menstrual plasma";
+
+  #VIntestine_lumen                 is "volume of intestine lumen";
+  #VIntestine_tissue                is "volume of intestine tissue";
+  #VLiver_extracellular             is "volume of liver extracellular";
+  #VLiver_intracellular             is "volume of liver intracellular";
+  #VLiver                           is "volume of liver";
+  #VPlasma                          is "volume of plasma";
+  #VKidney                          is "volume of kidney";
+  #VKidney_proximal_tubule_tissue   is "volume of kidney proximal tubule tissue";
+  #VKidney_proximal_tubule_lumen    is "volume of kidney proximal tubule lumen";
+  #VKidney_rest_tissue              is "volume of rest of kidney tissue";
+  #VKidney_rest_lumen               is "volume of rest of kidney lumen";
+  #VAdipose                         is "volume of adipose tissue";
+  #VRest                            is "volume of restbody";
+
+  #BW                               is "bodyweight";
+  #VIntestine_lumenc                is "volume fraction of intestine lumen";
+  #VIntestine_tissuec               is "volume fraction of intestine tissue";
+  #VLiverc                          is "volume fraction of liver";
+  #VKidneyc                         is "volume fraction of kidney";
+  #VAdiposec                        is "volume fraction of adipose tissue";
+  #VAdrenalc                        is "volume fraction of adrenal";
+  #VBonec                           is "volume fraction of bone";
+  #VBonenonperfusedc                is "volution fraction of bone perfused";
+  #VBrainc                          is "volume fraction of brain";
+  #VBreastc                         is "volume fraction of breast";
+  #VHeartc                          is "volume fraction of heart";
+  #VMarrowc                         is "volume fraction of marrow";
+  #VMusclec                         is "volume fraction of muscle";
+  #VGonadc                          is "volume fraction of gonads";
+  #VPancreasc                       is "volume fraction of pancreas";
+  #VSkinc                           is "volume fraction of skin";
+  #VSpleenc                         is "volume fraction of spleen";
+  #VThyroidc                        is "volume fraction of thyroid";
+  #VUrinarytractc                   is "volume fraction of urinary tract";
+  #VLungc                           is "volume fraction of lung";
+  #VStomachc                        is "volume fraction of stomach";
+  #VBloodc                          is "volume fraction of blood";
+
+  #QIntestine                       is "plasma flow to intestine";
+  #QLiver                           is "plasma flow to liver";
+  #QKidney                          is "plasma flow to kidney";
+  #QAdipose                         is "plasma flow to adipose";
+  #QRest                            is "plasma flow to rest of the body";
+  #HCT                              is "hematocrit";
+  #MAc                              is "Adipose mass";
+
+  #QC                               is "Plasma cardiac output";
+  #QIntestinec                      is "Blood flow fraction to intestine tissue";
+  #QLiverc                          is "blood fraction to liver";
+  #QKidneyc                         is "blood fraction to kidney";
+  #QAdiposec                        is "blood fraction to adipose tissue";
+
+  #PIntestine                       is "Partition coefficient plasma / intestine tissue";
+  #PLiver                           is "Partition coefficient plasma / liver";
+  #PKidney                          is "Partition coefficient plasma / kidney";
+  #PAdipose                         is "Partition coefficient plasma / adipose";
+  #PRest                            is "Partition coefficient plasma / Restbody";
+
+  #kabs                             is "Intestinal absorption";
+  
+  #VmaxOATP2B1                      is "Limiting rate of OAT P2B1";
+  #VmaxOATP2B1c                     is "Limiting rate of OAT P2B1 relativized by intestinal lumen volume";
+  #Km_OATP2B1                       is "Michaelis-Menten constant";
+
+  #Vmax_OATP1B1                     is "Limiting rate of OAT P1B1";
+  #Vmax_OATP1B1c                    is "Limiting rate of OAT P1B1 relativized by extracellular liver";
+  #Km_OATP1B1                       is "Michaelis_Menten constant";
+
+  #Vmax_OATP1B3                     is "Limiting rate of OAT P1B3";
+  #Vmax_OATP1B3c                    is "Limiting rate of OAT P1B3 relativized by extracellular liver";
+  #Km_OATP1B3                       is "Michaelis_Menten constant";
+
+  #Vmax_OAT4c                       is "Limiting rate of OAT4 relativized by kidney proximal tubule";
+  #Vmax_OAT4                        is "Limiting rate of OAT4";
+  #Km_OAT4                          is "Michaelis-Menten constant";
+  
+  #Vmax_BSEPc                       is "Limiting rate of BSEP relativized by liver intracellular";
+  #Vmax_BSEP                        is "Limiting rate of BSEP";
+  #Km_BSEP                          is "Michaelis-Menten constant";
+  
+  #CL_menses                        is "Plasma menstrual loss";
+  
+  #kfe                              is "fecal excretion";
+  
+  #GFR                              is "glomerular filtration rate";
+  #QUrine                           is "Urine secretion flow";
+  #QTubule                          is "proximaltubule fluid flow";
+  
+  #SAlb                             is "serum albumine concentration";
+  #fup                              is "fraction unbound in plasma";
+  #R_L_ec                           is "Albumin ratio between plasma and liver extracellular";
+  #fu_Liver_intracellular           is "fraction unbound in liver intracellular";
+  #R_PTL                            is "Albumin ratio between plasma and proximal tubule lumen";
+  #fu_Kidney_proximal_tubule        is "fraction unbound in proximal tubule lumen";
+
+  // CV terms:
+  #Intestine_lumen                  model_source "http://purl.obolibrary.org/obo/PBPKO_00478"
+  #VIntestine_lumen                 model_source "http://purl.obolibrary.org/obo/PBPKO_00524"
+  #Intestine_tissue                 model_source "http://purl.obolibrary.org/obo/PBPKO_00477"
+  #VIntestine_tissue                model_source "http://purl.obolibrary.org/obo/PBPKO_00524"
+  #Liver_extracellular              model_source "http://purl.obolibrary.org/obo/PBPKO_00558"
+  #VLiver_extracellular             model_source "http://purl.obolibrary.org/obo/PBPKO_00077"
+  #Liver_intracellular              model_source "http://purl.obolibrary.org/obo/PBPKO_00558"
+  #VLiver_intracellular             model_source "http://purl.obolibrary.org/obo/PBPKO_00077"
+  #Plasma                           model_source "http://purl.obolibrary.org/obo/PBPKO_00488"
+  #VPlasma                          model_source "http://purl.obolibrary.org/obo/PBPKO_00103"
+  #Kidney_proximal_tubule_tissue    model_source "http://purl.obolibrary.org/obo/PBPKO_00557"
+  #VKidney_proximal_tubule_tissue   model_source "http://purl.obolibrary.org/obo/PBPKO_00079"
+  #Kidney_proximal_tubule_lumen     model_source "http://purl.obolibrary.org/obo/PBPKO_00557"
+  #VKidney_proximal_tubule_lumen    model_source "http://purl.obolibrary.org/obo/PBPKO_00079"
+  #Kidney_rest_tissue               model_source "http://purl.obolibrary.org/obo/PBPKO_00557"
+  #VKidney_rest_tissue              model_source "http://purl.obolibrary.org/obo/PBPKO_00079"
+  #Kidney_rest_lumen                model_source "http://purl.obolibrary.org/obo/PBPKO_00557"
+  #VKidney_rest_lumen               model_source "http://purl.obolibrary.org/obo/PBPKO_00079"
+  #Adipose                          model_source "http://purl.obolibrary.org/obo/PBPKO_00460"
+  #VAdipose                         model_source "http://purl.obolibrary.org/obo/PBPKO_00085"
+  #Rest                             model_source "http://purl.obolibrary.org/obo/PBPKO_00450"
+  #VRest                            model_source "http://purl.obolibrary.org/obo/PBPKO_00105"
+  #Feces                            model_source "http://purl.obolibrary.org/obo/PBPKO_00555"
+  #Urine                            model_source "http://purl.obolibrary.org/obo/PBPKO_00556"
+  #AIntestine_lumen                 model_source "http://purl.obolibrary.org/obo/PBPKO_00496"
+  #AIntestine_lumen                 identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #AIntestine_tissue                model_source "http://purl.obolibrary.org/obo/PBPKO_00496"
+  #AIntestine_tissue                identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #ALiver_extracellular             model_source "http://purl.obolibrary.org/obo/PBPKO_00497"
+  #ALiver_extracellular             identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #ALiver_intracellular             model_source "http://purl.obolibrary.org/obo/PBPKO_00497"
+  #ALiver_intracellular             identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #APlasma model_source             "http://purl.obolibrary.org/obo/PBPKO_00502"
+  #APlasma                          identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #AKidney_proximal_tubule_tissue   model_source "http://purl.obolibrary.org/obo/PBPKO_00498"
+  #AKidney_proximal_tubule_tissue   identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #AKidney_proximal_tubule_lumen    model_source "http://purl.obolibrary.org/obo/PBPKO_00498"
+  #AKidney_proximal_tubule_lumen    identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #AKidney_rest_tissue              model_source "http://purl.obolibrary.org/obo/PBPKO_00498"
+  #AKidney_rest_tissue              identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #AKidney_rest_lumen               model_source "http://purl.obolibrary.org/obo/PBPKO_00498"
+  #AKidney_rest_lumen               identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #AAdipose                         model_source "http://purl.obolibrary.org/obo/PBPKO_00550"
+  #AAdipose                         identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #ARest                            model_source "http://purl.obolibrary.org/obo/PBPKO_00501"
+  #ARest                            identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #AFeces                           model_source "http://purl.obolibrary.org/obo/PBPKO_00273"
+  #AFeces                           identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #AUrine                           model_source "http://purl.obolibrary.org/obo/PBPKO_00272"
+  #AUrine                           identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #AMenstrual                       identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #VIntestine_lumenc                model_source "http://purl.obolibrary.org/obo/PBPKO_00070"
+  #BW                               model_source "http://purl.obolibrary.org/obo/PBPKO_00008"
+  #VIntestine_tissuec               model_source "http://purl.obolibrary.org/obo/PBPKO_00070"
+  #VLiver                           model_source "http://purl.obolibrary.org/obo/PBPKO_00077"
+  #VBloodc                          model_source "http://purl.obolibrary.org/obo/PBPKO_00627"
+  #HCT                              model_source "http://purl.obolibrary.org/obo/PBPKO_00527"
+  #VKidney                          model_source "http://purl.obolibrary.org/obo/PBPKO_00079"
+  #VAdiposec                        model_source "http://purl.obolibrary.org/obo/PBPKO_00086"
+  #MAc                              model_source "http://purl.obolibrary.org/obo/PBPKO_00086"
+  #QC                               model_source "http://purl.obolibrary.org/obo/PBPKO_00528"
+  #QIntestine                       model_source "http://purl.obolibrary.org/obo/PBPKO_00531"
+  #QIntestinec                      model_source "http://purl.obolibrary.org/obo/PBPKO_00017"
+  #VKidneyc                         model_source "http://purl.obolibrary.org/obo/PBPKO_00080"
+  #QKidney                          model_source "http://purl.obolibrary.org/obo/PBPKO_00026"
+  #QKidneyc                         model_source "http://purl.obolibrary.org/obo/PBPKO_00027"
+  #VBonec                           model_source "http://purl.obolibrary.org/obo/PBPKO_00092"
+  #VBrainc                          model_source "http://purl.obolibrary.org/obo/PBPKO_00094"
+  #VHeartc                          model_source "http://purl.obolibrary.org/obo/PBPKO_00084"
+  #VMusclec                         model_source "http://purl.obolibrary.org/obo/PBPKO_00082"
+  #VGonadc                          model_source "http://purl.obolibrary.org/obo/PBPKO_00088"
+  #VPancreasc                       model_source "http://purl.obolibrary.org/obo/PBPKO_00076"
+  #VSkinc                           model_source "http://purl.obolibrary.org/obo/PBPKO_00090"
+  #VSpleenc                         model_source "http://purl.obolibrary.org/obo/PBPKO_00095"
+  #VUrinarytractc                   model_source "http://purl.obolibrary.org/obo/PBPKO_00508"
+  #VLungc                           model_source "http://purl.obolibrary.org/obo/PBPKO_00098"
+  #VStomachc                        model_source "http://purl.obolibrary.org/obo/PBPKO_00068"
+  #VLiverc                          model_source "http://purl.obolibrary.org/obo/PBPKO_00078"
+  #QAdipose                         model_source "http://purl.obolibrary.org/obo/PBPKO_00032"
+  #QAdiposec                        model_source "http://purl.obolibrary.org/obo/PBPKO_00033"
+  #QRest                            model_source "http://purl.obolibrary.org/obo/PBPKO_00050"
+  #QLiver                           model_source "http://purl.obolibrary.org/obo/PBPKO_00024"
+  #QLiverc                          model_source "http://purl.obolibrary.org/obo/PBPKO_00025"
+  #kabs                             model_source "http://purl.obolibrary.org/obo/PBPKO_00142"
+  #kabs                             identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #VmaxOATP2B1                      model_source "http://purl.obolibrary.org/obo/PBPKO_00592"
+  #VmaxOATP2B1                      identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #VmaxOATP2B1c                     model_source "http://purl.obolibrary.org/obo/PBPKO_00306"
+  #VmaxOATP2B1c                     identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #Km_OATP2B1                       model_source "http://purl.obolibrary.org/obo/PBPKO_00307"
+  #Km_OATP2B1                       identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #Vmax_OATP1B1                     model_source "http://purl.obolibrary.org/obo/PBPKO_00593"
+  #Vmax_OATP1B1                     identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #Vmax_OATP1B1c                    model_source "http://purl.obolibrary.org/obo/PBPKO_00304"
+  #Vmax_OATP1B1c                    identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #Km_OATP1B1                       model_source "http://purl.obolibrary.org/obo/PBPKO_00305"
+  #Km_OATP1B1                       identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #Vmax_OATP1B3                     model_source "http://purl.obolibrary.org/obo/PBPKO_00593"
+  #Vmax_OATP1B3                     identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #Vmax_OATP1B3c                    model_source "http://purl.obolibrary.org/obo/PBPKO_00304"
+  #Vmax_OATP1B3c                    identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #Km_OATP1B3                       model_source "http://purl.obolibrary.org/obo/PBPKO_00305"
+  #Km_OATP1B3                       identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #PIntestine                       model_source "http://purl.obolibrary.org/obo/PBPKO_00168"
+  #PIntestine                       identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #PKidney                          model_source "http://purl.obolibrary.org/obo/PBPKO_00171"
+  #PKidney                          identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #PLiver                           model_source "http://purl.obolibrary.org/obo/PBPKO_00170"
+  #PLiver                           identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #PAdipose                         model_source "http://purl.obolibrary.org/obo/PBPKO_00174"
+  #PAdipose                         identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #PRest                            model_source "http://purl.obolibrary.org/obo/PBPKO_00518"
+  #PRest                            identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #Vmax_OAT4c                       model_source "http://purl.obolibrary.org/obo/PBPKO_00306"
+  #Vmax_OAT4c                       identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #Vmax_OAT4                        model_source "http://purl.obolibrary.org/obo/PBPKO_00592"
+  #Vmax_OAT4                        identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #Km_OAT4                          model_source "http://purl.obolibrary.org/obo/PBPKO_00307"
+  #Km_OAT4                          identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #Vmax_BSEPc                       model_source "http://purl.obolibrary.org/obo/PBPKO_00306"
+  #Vmax_BSEPc                       identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #Vmax_BSEP                        model_source "http://purl.obolibrary.org/obo/PBPKO_00592"
+  #Vmax_BSEP                        identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #Km_BSEP                          model_source "http://purl.obolibrary.org/obo/PBPKO_00307"
+  #Km_BSEP                          identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #kfe                              model_source "http://purl.obolibrary.org/obo/PBPKO_00230"
+  #kfe                              identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #GFR                              model_source "http://purl.obolibrary.org/obo/PBPKO_00065"
+  #fup                              model_source "http://purl.obolibrary.org/obo/PBPKO_00591"
+  #fup                              identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #fu_Liver_intracellular           model_source "http://purl.obolibrary.org/obo/PBPKO_00154"
+  #fu_Liver_intracellular           identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+  #fu_Kidney_proximal_tubule        model_source "http://purl.obolibrary.org/obo/PBPKO_00155"
+  #fu_Kidney_proximal_tubule        identity "http://purl.obolibrary.org/obo/CHEBI_35549"
+
+  #model taxon "http://purl.obolibrary.org/obo/NCBITaxon_9606"
+  #model property "http://purl.obolibrary.org/obo/CHEBI_35549"
+
+end

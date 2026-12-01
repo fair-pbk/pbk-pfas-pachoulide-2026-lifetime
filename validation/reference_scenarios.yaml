@@ -1,0 +1,49 @@
+reference_scenarios:
+  - id: pfoa_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pfoa_pachoulide_2026.csv
+    file_path: validation/R/pfoa_oral_repeated.R
+  - id: pfos_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pfos_pachoulide_2026.csv
+    file_path: validation/R/pfos_oral_repeated.R
+  - id: pfba_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pfba_pachoulide_2026.csv
+    file_path: validation/R/pfba_oral_repeated.R
+  - id: pfda_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pfda_pachoulide_2026.csv
+    file_path: validation/R/pfda_oral_repeated.R
+  - id: pfna_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pfna_pachoulide_2026.csv
+    file_path: validation/R/pfna_oral_repeated.R
+  - id: pfbs_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pfbs_pachoulide_2026.csv
+    file_path: validation/R/pfbs_oral_repeated.R
+  - id: adona_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_adona_pachoulide_2026.csv
+    file_path: validation/R/adona_oral_repeated.R
+  - id: hfpo-da_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_hfpo-da_pachoulide_2026.csv
+    file_path: validation/R/hfpo-da_oral_repeated.R
+  - id: pfdoda_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pfdoda_pachoulide_2026.csv
+    file_path: validation/R/pfdoda_oral_repeated.R
+  - id: pfhpa_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pfhpa_pachoulide_2026.csv
+    file_path: validation/R/pfhpa_oral_repeated.R
+  - id: pfhps_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pfhps_pachoulide_2026.csv
+    file_path: validation/R/pfhps_oral_repeated.R
+  - id: pfhxa_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pfhxa_pachoulide_2026.csv
+    file_path: validation/R/pfhxa_oral_repeated.R
+  - id: pfhxs_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pfhxs_pachoulide_2026.csv
+    file_path: validation/R/pfhxs_oral_repeated.R
+  - id: pfpea_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pfpea_pachoulide_2026.csv
+    file_path: validation/R/pfpea_oral_repeated.R
+  - id: pfpes_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pfpes_pachoulide_2026.csv
+    file_path: validation/R/pfpes_oral_repeated.R
+  - id: pftrda_oral_repeated
+    output_file: ./validation/outputs/reference/oral_repeated/pbk_pftrda_pachoulide_2026.csv
+    file_path: validation/R/pftrda_oral_repeated.R

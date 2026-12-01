@@ -1,0 +1,170 @@
+[ERROR] - In situations where a mathematical expression refers to a compartment, species or parameter, it is necessary to know the units of the object to establish unit consistency. In models where the units of an object have not been declared, libSBML does not yet have the functionality to accurately verify the consistency of the units in mathematical expressions referring to that object. 
+ The units of the <parameter> 'SA_SIc' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[ERROR] - If the attribute 'units' on a given Parameter object has not been set, then the unit of measurement associated with that parameter's value is undefined.
+Reference: L3V2 Section 4.7.3
+ The <parameter> with id 'SA_SIc' does not have a 'units' attribute.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <rateRule> <math> expression '1 / 365' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'BWRef / f_BW(AgeRef, BWBirth)' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'deltaBW * f_BW(Age, BWBirth)' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression '1.45 / BW' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'VAdiposec * BW / 0.9 + MAc / 0.9' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'VBloodc * (1 - HCT) * BW' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'VAdiposec / 0.2 * 0.052' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'QAdiposec / 0.96 * QC' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'VIntestine_tissuec / 0.014 * 0.144' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'QIntestinec / 0.96 * QC' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'VLiverc / 0.0247 * 0.065' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'QLiverc / 0.96 * QC' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'VKidneyc / 0.00421 * 0.196' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'QKidneyc / 0.96 * QC' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression '0.36 * GFR' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression '0.022 * BW' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'PMR_PTL * fup / (1 + (PMR_PTL - 1) * fup)' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'PMR_L_ec * fup / (1 + (PMR_L_ec - 1) * fup)' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'PMR_PT_ec * fup / (1 + (PMR_PT_ec - 1) * fup)' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'SA_SIc * BW' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'Papp_SI * SA_SI / 1000' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[ERROR] - When the 'variable' in an <assignmentRule> refers to a <parameter>, the units of the rule's right-hand side are expected to be consistent with the units declared for that parameter. 
+Reference: L3V2 Section 4.9.3
+  Expected units are litre (exponent = 1, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 8.64, scale = 4) but the units returned by the <math> expression of the <assignmentRule> with variable 'CL_OATP2B1_I' are litre (exponent = 2, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 86400, scale = 0), gram (exponent = -1, multiplier = 1, scale = 3).
+
+[ERROR] - When the 'variable' in an <assignmentRule> refers to a <parameter>, the units of the rule's right-hand side are expected to be consistent with the units declared for that parameter. 
+Reference: L3V2 Section 4.9.3
+  Expected units are litre (exponent = 1, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 8.64, scale = 4) but the units returned by the <math> expression of the <assignmentRule> with variable 'CL_OATP1B1' are litre (exponent = 2, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 86400, scale = 0), gram (exponent = -1, multiplier = 1000, scale = 0).
+
+[ERROR] - When the 'variable' in an <assignmentRule> refers to a <parameter>, the units of the rule's right-hand side are expected to be consistent with the units declared for that parameter. 
+Reference: L3V2 Section 4.9.3
+  Expected units are litre (exponent = 1, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 8.64, scale = 4) but the units returned by the <math> expression of the <assignmentRule> with variable 'CL_OATP1B3' are litre (exponent = 2, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 86400, scale = 0), gram (exponent = -1, multiplier = 1000, scale = 0).
+
+[ERROR] - When the 'variable' in an <assignmentRule> refers to a <parameter>, the units of the rule's right-hand side are expected to be consistent with the units declared for that parameter. 
+Reference: L3V2 Section 4.9.3
+  Expected units are litre (exponent = 1, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 8.64, scale = 4) but the units returned by the <math> expression of the <assignmentRule> with variable 'CL_OATP2B1_L' are litre (exponent = 2, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 86400, scale = 0), gram (exponent = -1, multiplier = 1000, scale = 0).
+
+[ERROR] - When the 'variable' in an <assignmentRule> refers to a <parameter>, the units of the rule's right-hand side are expected to be consistent with the units declared for that parameter. 
+Reference: L3V2 Section 4.9.3
+  Expected units are litre (exponent = 1, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 8.64, scale = 4) but the units returned by the <math> expression of the <assignmentRule> with variable 'CL_NTCP' are litre (exponent = 2, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 86400, scale = 0), gram (exponent = -1, multiplier = 1000, scale = 0).
+
+[ERROR] - When the 'variable' in an <assignmentRule> refers to a <parameter>, the units of the rule's right-hand side are expected to be consistent with the units declared for that parameter. 
+Reference: L3V2 Section 4.9.3
+  Expected units are litre (exponent = 1, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 8.64, scale = 4) but the units returned by the <math> expression of the <assignmentRule> with variable 'CL_excretion_L' are litre (exponent = 2, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 86400, scale = 0), gram (exponent = -1, multiplier = 1, scale = 3).
+
+[ERROR] - When the 'variable' in an <assignmentRule> refers to a <parameter>, the units of the rule's right-hand side are expected to be consistent with the units declared for that parameter. 
+Reference: L3V2 Section 4.9.3
+  Expected units are litre (exponent = 1, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 8.64, scale = 4) but the units returned by the <math> expression of the <assignmentRule> with variable 'CL_OAT3' are litre (exponent = 2, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 86400, scale = 0), gram (exponent = -1, multiplier = 1000, scale = 0).
+
+[ERROR] - When the 'variable' in an <assignmentRule> refers to a <parameter>, the units of the rule's right-hand side are expected to be consistent with the units declared for that parameter. 
+Reference: L3V2 Section 4.9.3
+  Expected units are litre (exponent = 1, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 8.64, scale = 4) but the units returned by the <math> expression of the <assignmentRule> with variable 'CL_OAT1' are litre (exponent = 2, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 86400, scale = 0), gram (exponent = -1, multiplier = 1000, scale = 0).
+
+[ERROR] - When the 'variable' in an <assignmentRule> refers to a <parameter>, the units of the rule's right-hand side are expected to be consistent with the units declared for that parameter. 
+Reference: L3V2 Section 4.9.3
+  Expected units are litre (exponent = 1, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 8.64, scale = 4) but the units returned by the <math> expression of the <assignmentRule> with variable 'CL_OAT4' are litre (exponent = 2, multiplier = 1, scale = 0), second (exponent = -1, multiplier = 86400, scale = 0), gram (exponent = -1, multiplier = 1000, scale = 0).
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <assignmentRule> <math> expression 'piecewise(CL_OAT4 - CL_OAT1 - CL_OAT3, gt(CL_OAT4 - CL_OAT1 - CL_OAT3, 0), 0)' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for compartment [Menstrual].
+[ERROR] - PBPKO term [http://purl.obolibrary.org/obo/PBPKO_00558] used as BQM_IS resource by multiple compartments [Liver_extracellular,Liver_intracellular].
+[ERROR] - PBPKO term [http://purl.obolibrary.org/obo/PBPKO_00557] used as BQM_IS resource by multiple compartments [Kidney_proximal_tubule_tissue,Kidney_proximal_tubule_lumen,Kidney_rest_tissue,Kidney_rest_lumen].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [AgeRef].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [AgeInit].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [BWRef].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [BWBirth].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [deltaBW].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [VLiver_icc].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [VLiver_ecc].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [VKidney_proximal_tubulec].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [VKidney_proximal_tubule_tissuec].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [VKidney_proximal_tubule_lumenc].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [VKidney_rest_lumenc].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [VKidney_proximal_tubule].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [Vtotc].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [PIntestinec].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [PKidneyc].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [PLiverc].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [PAdiposec].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [PRestc].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [CL_menses].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [PMR_PTL].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [PMR_L_ec].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [PMR_PT_ec].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [QTubule].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [QUrine].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [fu_PTL].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [fu_L_ec].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [fu_PT_ec].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [SA_SIc].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [SA_SI].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [Papp_SI].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [CL_I_passive].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [CL_OATP2B1_Ic].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [CL_OATP2B1_I].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [CL_I].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [CL_OATP1B1c].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [CL_OATP1B1].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [CL_OATP1B3c].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [CL_OATP1B3].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [CL_OATP2B1_Lc].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [CL_OATP2B1_L].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [CL_NTCPc].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [CL_NTCP].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [CL_BSEPc].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [CL_excretion_L].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [CL_L].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [CL_OAT3c].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [CL_OAT3].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [CL_OAT1c].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [CL_OAT1].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [CL_OAT4c].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [CL_OAT4].
+[WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [CL_reabsorption].
+[ERROR] - PBPKO term [http://purl.obolibrary.org/obo/PBPKO_00070] used as BQM_IS resource by multiple parameters [VIntestine_lumenc,VIntestine_tissuec].
+[ERROR] - PBPKO term [http://purl.obolibrary.org/obo/PBPKO_00086] used as BQM_IS resource by multiple parameters [VAdiposec,MAc].
+[ERROR] - PBPKO term [http://purl.obolibrary.org/obo/PBPKO_00524] used as BQM_IS resource by multiple parameters [VIntestine_lumen,VIntestine_tissue].
+[ERROR] - PBPKO term [http://purl.obolibrary.org/obo/PBPKO_00079] used as BQM_IS resource by multiple parameters [VKidney,VKidney_proximal_tubule_tissue,VKidney_proximal_tubule_lumen,VKidney_rest_lumen,VKidney_rest_tissue].
+[ERROR] - PBPKO term [http://purl.obolibrary.org/obo/PBPKO_00077] used as BQM_IS resource by multiple parameters [VLiver,VLiver_extracellular,VLiver_intracellular].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for species [AMenstrual].

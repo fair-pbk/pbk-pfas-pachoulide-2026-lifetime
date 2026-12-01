@@ -1,0 +1,91 @@
+id: adona_oral_repeated
+label: ADONA oral repeated
+model_instances:
+  - id: pbk_pfas_pachoulide_2026
+    label: SBML
+    model_path: ./model/pbk_pfas_pachoulide_2026.sbml
+    param_file: './parametrisations/pbk_adona_pachoulide_2026.params.csv'
+    target_mappings:
+      APlasma: APlasma
+      CPlasma: [APlasma]
+      AAdipose: AAdipose
+      CAdipose: [AAdipose]
+scenarios:
+  - id: oral_repeated
+    label: Oral repeated dosing
+    time_unit: DAY
+    amount_unit: MICROGRAMS
+    duration: 365
+    evaluation_resolution: 1
+    dosing_events:
+      - type: repeated_bolus
+        target: AIntestine_lumen
+        amount: 0.00019
+        adjustment: BW
+        time: 0
+        interval: 1
+    parameters:
+      BWRef: 64.4
+    outputs:
+      - id: AIntestine_lumen
+        label: Amount in intestinal lumen
+        output: AIntestine_lumen
+      - id: AIntestine_tissue
+        output: AIntestine_tissue
+      - id: ALiver_extracellular
+        output: ALiver_extracellular
+      - id: ALiver_intracellular
+        output: ALiver_intracellular
+      - id: APlasma
+        label: Amount in plasma
+        output: APlasma
+      - id: AKidney_proximal_tubule_tissue
+        label: Amount in kidney proximal tubule tissue
+        output: AKidney_proximal_tubule_tissue
+      - id: AKidney_proximal_tubule_lumen
+        label: Amount in kidney proximal tubule lumen
+        output: AKidney_proximal_tubule_lumen
+      - id: AKidney_rest_tissue
+        label: Amount in kidney rest tissue
+        output: AKidney_rest_tissue
+      - id: AKidney_rest_lumen
+        label: Amount in kidney rest lumen
+        output: AKidney_rest_lumen
+      - id: AAdipose
+        label: Amount in adipose
+        output: AAdipose
+      - id: ARest
+        label: Amount in rest of the body
+        output: ARest
+      - id: AFeces
+        label: Amount in feces
+        output: AFeces
+      - id: AUrine
+        label: Amount in urine
+        output: AUrine
+      - id: AMenstrual
+        label: Amount in menstrual fluid
+        output: AMenstrual
+    reference_data:
+      - id: R_original
+        label: Oral repeated reference
+        file_path: validation/outputs/reference/oral_repeated/pbk_adona_pachoulide_2026.csv
+        series_type: TIMELINE
+        time_unit: DAY
+        mappings:
+          AIntestine_lumen: AIL
+          AIntestine_tissue: AI
+          ALiver_extracellular: AL_ec
+          ALiver_intracellular: AL_ic
+          AKidney_proximal_tubule_tissue: APTT
+          AKidney_proximal_tubule_lumen: APTL
+          AKidney_rest_tissue: ARKT
+          AKidney_rest_lumen: ARKL
+          ARest: AR
+          AFeces: AFe
+          AUrine: AUr
+          AMenstrual: AMp
+          APlasma: AP
+          CPlasma: CP
+          AAdipose: AA
+          CAdipose: CA

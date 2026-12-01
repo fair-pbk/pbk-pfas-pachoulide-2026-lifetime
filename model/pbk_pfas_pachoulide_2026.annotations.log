@@ -1,0 +1,346 @@
+[INFO] - Start model annoation: total 236 annotation records
+[INFO] - Set model substances unit [ug].
+[INFO] - Set model extent unit [ug].
+[INFO] - Set model time unit [d].
+[INFO] - Set model volume unit [L].
+[INFO] - Add [BQB_HAS_PROPERTY] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Model pbk_pfas_pachoulide_2026>.
+[INFO] - Add [BQB_HAS_TAXON] resource [http://purl.obolibrary.org/obo/NCBITaxon_9606] to <Model pbk_pfas_pachoulide_2026>.
+[INFO] - Set unit of <Compartment Intestine_lumen> to [L].
+[INFO] - Set name of <Compartment Intestine_lumen> to "intestine lumen".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00478] to <Compartment Intestine_lumen "intestine lumen">.
+[INFO] - Set unit of <Compartment Intestine_tissue> to [L].
+[INFO] - Set name of <Compartment Intestine_tissue> to "intestine tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00477] to <Compartment Intestine_tissue "intestine tissue">.
+[INFO] - Set unit of <Compartment Liver_extracellular> to [L].
+[INFO] - Set name of <Compartment Liver_extracellular> to "liver extracellular".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00558] to <Compartment Liver_extracellular "liver extracellular">.
+[INFO] - Set unit of <Compartment Liver_intracellular> to [L].
+[INFO] - Set name of <Compartment Liver_intracellular> to "liver intracellular".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00558] to <Compartment Liver_intracellular "liver intracellular">.
+[INFO] - Set unit of <Compartment Plasma> to [L].
+[INFO] - Set name of <Compartment Plasma> to "blood plasma".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00488] to <Compartment Plasma "blood plasma">.
+[INFO] - Set unit of <Compartment Kidney_proximal_tubule_tissue> to [L].
+[INFO] - Set name of <Compartment Kidney_proximal_tubule_tissue> to "kidney proximal tubule tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00557] to <Compartment Kidney_proximal_tubule_tissue "kidney proximal tubule tissue">.
+[INFO] - Set unit of <Compartment Kidney_proximal_tubule_lumen> to [L].
+[INFO] - Set name of <Compartment Kidney_proximal_tubule_lumen> to "kidney proximal tubule lumen".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00557] to <Compartment Kidney_proximal_tubule_lumen "kidney proximal tubule lumen">.
+[INFO] - Set unit of <Compartment Kidney_rest_tissue> to [L].
+[INFO] - Set name of <Compartment Kidney_rest_tissue> to "kidney rest of kidney tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00557] to <Compartment Kidney_rest_tissue "kidney rest of kidney tissue">.
+[INFO] - Set unit of <Compartment Kidney_rest_lumen> to [L].
+[INFO] - Set name of <Compartment Kidney_rest_lumen> to "kidney rest of kidney lumen".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00557] to <Compartment Kidney_rest_lumen "kidney rest of kidney lumen">.
+[INFO] - Set unit of <Compartment Adipose> to [L].
+[INFO] - Set name of <Compartment Adipose> to "adipose".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00460] to <Compartment Adipose "adipose">.
+[INFO] - Set unit of <Compartment Rest> to [L].
+[INFO] - Set name of <Compartment Rest> to "rest-of-body".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00450] to <Compartment Rest "rest-of-body">.
+[INFO] - Set unit of <Compartment Feces> to [L].
+[INFO] - Set name of <Compartment Feces> to "feces".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00555] to <Compartment Feces "feces">.
+[INFO] - Set unit of <Compartment Urine> to [L].
+[INFO] - Set name of <Compartment Urine> to "urine".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00556] to <Compartment Urine "urine">.
+[INFO] - Set unit of <Compartment Menstrual> to [L].
+[INFO] - Set name of <Compartment Menstrual> to "menstrual plasma".
+[INFO] - Set unit of <Species AIntestine_lumen> to [ug].
+[INFO] - Set name of <Species AIntestine_lumen> to "amount of chemical in intestinal lumen".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00496] to <Species AIntestine_lumen "amount of chemical in intestinal lumen">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species AIntestine_lumen "amount of chemical in intestinal lumen">.
+[INFO] - Set unit of <Species AIntestine_tissue> to [ug].
+[INFO] - Set name of <Species AIntestine_tissue> to "amount of chemical in intestinal tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00496] to <Species AIntestine_tissue "amount of chemical in intestinal tissue">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species AIntestine_tissue "amount of chemical in intestinal tissue">.
+[INFO] - Set unit of <Species ALiver_extracellular> to [ug].
+[INFO] - Set name of <Species ALiver_extracellular> to "amount of chemical in liver extracellular".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00497] to <Species ALiver_extracellular "amount of chemical in liver extracellular">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species ALiver_extracellular "amount of chemical in liver extracellular">.
+[INFO] - Set unit of <Species ALiver_intracellular> to [ug].
+[INFO] - Set name of <Species ALiver_intracellular> to "amount of chemical in liver intracellular".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00497] to <Species ALiver_intracellular "amount of chemical in liver intracellular">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species ALiver_intracellular "amount of chemical in liver intracellular">.
+[INFO] - Set unit of <Species APlasma> to [ug].
+[INFO] - Set name of <Species APlasma> to "amount of chemical in plasma".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00502] to <Species APlasma "amount of chemical in plasma">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species APlasma "amount of chemical in plasma">.
+[INFO] - Set unit of <Species AKidney_proximal_tubule_tissue> to [ug].
+[INFO] - Set name of <Species AKidney_proximal_tubule_tissue> to "amount of chemical in kidney tubule tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00498] to <Species AKidney_proximal_tubule_tissue "amount of chemical in kidney tubule tissue">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species AKidney_proximal_tubule_tissue "amount of chemical in kidney tubule tissue">.
+[INFO] - Set unit of <Species AKidney_proximal_tubule_lumen> to [ug].
+[INFO] - Set name of <Species AKidney_proximal_tubule_lumen> to "amount of chemical in kidney tubule lumen".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00498] to <Species AKidney_proximal_tubule_lumen "amount of chemical in kidney tubule lumen">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species AKidney_proximal_tubule_lumen "amount of chemical in kidney tubule lumen">.
+[INFO] - Set unit of <Species AKidney_rest_tissue> to [ug].
+[INFO] - Set name of <Species AKidney_rest_tissue> to "amount of chemical in rest kidney tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00498] to <Species AKidney_rest_tissue "amount of chemical in rest kidney tissue">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species AKidney_rest_tissue "amount of chemical in rest kidney tissue">.
+[INFO] - Set unit of <Species AKidney_rest_lumen> to [ug].
+[INFO] - Set name of <Species AKidney_rest_lumen> to "amount of chemical in rest kidney lumen".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00498] to <Species AKidney_rest_lumen "amount of chemical in rest kidney lumen">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species AKidney_rest_lumen "amount of chemical in rest kidney lumen">.
+[INFO] - Set unit of <Species AAdipose> to [ug].
+[INFO] - Set name of <Species AAdipose> to "amount of chemical in adipose".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00550] to <Species AAdipose "amount of chemical in adipose">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species AAdipose "amount of chemical in adipose">.
+[INFO] - Set unit of <Species ARest> to [ug].
+[INFO] - Set name of <Species ARest> to "amount of chemical in rest-of-body".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00501] to <Species ARest "amount of chemical in rest-of-body">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species ARest "amount of chemical in rest-of-body">.
+[INFO] - Set unit of <Species AFeces> to [ug].
+[INFO] - Set name of <Species AFeces> to "cumulative amount of chemical in feces".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00273] to <Species AFeces "cumulative amount of chemical in feces">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species AFeces "cumulative amount of chemical in feces">.
+[INFO] - Set unit of <Species AUrine> to [ug].
+[INFO] - Set name of <Species AUrine> to "cumulative amount of chemical in urine".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00272] to <Species AUrine "cumulative amount of chemical in urine">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species AUrine "cumulative amount of chemical in urine">.
+[INFO] - Set unit of <Species AMenstrual> to [ug].
+[INFO] - Set name of <Species AMenstrual> to "cumulative amount of chemical in menstrual plasma".
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Species AMenstrual "cumulative amount of chemical in menstrual plasma">.
+[INFO] - Set unit of <Parameter VIntestine_lumen> to [L].
+[INFO] - Set name of <Parameter VIntestine_lumen> to "volume of intestine lumen".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00524] to <Parameter VIntestine_lumen "volume of intestine lumen">.
+[INFO] - Set unit of <Parameter VIntestine_tissue> to [L].
+[INFO] - Set name of <Parameter VIntestine_tissue> to "volume of intestine tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00524] to <Parameter VIntestine_tissue "volume of intestine tissue">.
+[INFO] - Set unit of <Parameter VLiver_icc> to [UNITLESS].
+[INFO] - Set name of <Parameter VLiver_icc> to "Fractional volume of intracellular space".
+[INFO] - Set unit of <Parameter VLiver_ecc> to [UNITLESS].
+[INFO] - Set name of <Parameter VLiver_ecc> to "Fractional volume of extracellular space".
+[INFO] - Set unit of <Parameter VLiver_extracellular> to [L].
+[INFO] - Set name of <Parameter VLiver_extracellular> to "volume of liver extracellular".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00077] to <Parameter VLiver_extracellular "volume of liver extracellular">.
+[INFO] - Set unit of <Parameter VLiver_intracellular> to [L].
+[INFO] - Set name of <Parameter VLiver_intracellular> to "volume of liver intracellular".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00077] to <Parameter VLiver_intracellular "volume of liver intracellular">.
+[INFO] - Set unit of <Parameter VPlasma> to [L].
+[INFO] - Set name of <Parameter VPlasma> to "volume of plasma".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00103] to <Parameter VPlasma "volume of plasma">.
+[INFO] - Set unit of <Parameter VKidney_proximal_tubule_tissue> to [L].
+[INFO] - Set name of <Parameter VKidney_proximal_tubule_tissue> to "volume of kidney proximal tubule tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00079] to <Parameter VKidney_proximal_tubule_tissue "volume of kidney proximal tubule tissue">.
+[INFO] - Set unit of <Parameter VKidney_proximal_tubule_lumen> to [L].
+[INFO] - Set name of <Parameter VKidney_proximal_tubule_lumen> to "volume of kidney proximal tubule lumen".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00079] to <Parameter VKidney_proximal_tubule_lumen "volume of kidney proximal tubule lumen">.
+[INFO] - Set unit of <Parameter VKidney_rest_tissue> to [L].
+[INFO] - Set name of <Parameter VKidney_rest_tissue> to "volume of rest of kidney tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00079] to <Parameter VKidney_rest_tissue "volume of rest of kidney tissue">.
+[INFO] - Set unit of <Parameter VKidney_rest_lumen> to [L].
+[INFO] - Set name of <Parameter VKidney_rest_lumen> to "volume of rest of kidney lumen".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00079] to <Parameter VKidney_rest_lumen "volume of rest of kidney lumen">.
+[INFO] - Set unit of <Parameter VAdipose> to [L].
+[INFO] - Set name of <Parameter VAdipose> to "volume of adipose tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00085] to <Parameter VAdipose "volume of adipose tissue">.
+[INFO] - Set unit of <Parameter VRest> to [L].
+[INFO] - Set name of <Parameter VRest> to "volume of restbody".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00105] to <Parameter VRest "volume of restbody">.
+[INFO] - Add unit definition [L/kg].
+[INFO] - Set unit of <Parameter Vtotc> to [L/kg].
+[INFO] - Set name of <Parameter Vtotc> to "Fraction of body weight that contributes to distribution of the compound".
+[INFO] - Add unit definition [y].
+[INFO] - Set unit of <Parameter AgeRef> to [y].
+[INFO] - Set name of <Parameter AgeRef> to "current age of reference indvididual in simulation".
+[INFO] - Set unit of <Parameter AgeInit> to [y].
+[INFO] - Set name of <Parameter AgeInit> to "age at start of simulation".
+[INFO] - Set unit of <Parameter Age> to [y].
+[INFO] - Set name of <Parameter Age> to "age during simulation".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00521] to <Parameter Age "age during simulation">.
+[INFO] - Set unit of <Parameter BWRef> to [kg].
+[INFO] - Set name of <Parameter BWRef> to "body weight of reference indvididual in simulation".
+[INFO] - Set unit of <Parameter BWBirth> to [kg].
+[INFO] - Set name of <Parameter BWBirth> to "population nominal body weight at birth".
+[INFO] - Set unit of <Parameter deltaBW> to [UNITLESS].
+[INFO] - Set name of <Parameter deltaBW> to "relative body weight of reference individual compared to population nominal body weight".
+[INFO] - Set unit of <Parameter BW> to [kg].
+[INFO] - Set name of <Parameter BW> to "body weight".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00008] to <Parameter BW "body weight">.
+[INFO] - Set unit of <Parameter QC> to [L/d].
+[INFO] - Set name of <Parameter QC> to "Plasma cardiac output".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00528] to <Parameter QC "Plasma cardiac output">.
+[INFO] - Set unit of <Parameter HCT> to [UNITLESS].
+[INFO] - Set name of <Parameter HCT> to "hematocrit".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00527] to <Parameter HCT "hematocrit">.
+[INFO] - Set unit of <Parameter VIntestine_lumenc> to [L/kg].
+[INFO] - Set name of <Parameter VIntestine_lumenc> to "volume fraction of intestine lumen".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00070] to <Parameter VIntestine_lumenc "volume fraction of intestine lumen">.
+[INFO] - Set unit of <Parameter VIntestine_tissuec> to [L/kg].
+[INFO] - Set name of <Parameter VIntestine_tissuec> to "volume fraction of intestine tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00070] to <Parameter VIntestine_tissuec "volume fraction of intestine tissue">.
+[INFO] - Set unit of <Parameter QIntestine> to [L/d].
+[INFO] - Set name of <Parameter QIntestine> to "plasma flow to intestine".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00531] to <Parameter QIntestine "plasma flow to intestine">.
+[INFO] - Set unit of <Parameter QIntestinec> to [UNITLESS].
+[INFO] - Set name of <Parameter QIntestinec> to "Blood flow fraction to intestine tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00017] to <Parameter QIntestinec "Blood flow fraction to intestine tissue">.
+[INFO] - Set unit of <Parameter VKidney> to [L].
+[INFO] - Set name of <Parameter VKidney> to "volume of kidney".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00079] to <Parameter VKidney "volume of kidney">.
+[INFO] - Set unit of <Parameter VKidneyc> to [L/kg].
+[INFO] - Set name of <Parameter VKidneyc> to "volume fraction of kidney".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00080] to <Parameter VKidneyc "volume fraction of kidney">.
+[INFO] - Set unit of <Parameter VBrainc> to [L/kg].
+[INFO] - Set name of <Parameter VBrainc> to "volume fraction of brain".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00094] to <Parameter VBrainc "volume fraction of brain">.
+[INFO] - Set unit of <Parameter QKidney> to [L/d].
+[INFO] - Set name of <Parameter QKidney> to "plasma flow to kidney".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00026] to <Parameter QKidney "plasma flow to kidney">.
+[INFO] - Set unit of <Parameter QKidneyc> to [UNITLESS].
+[INFO] - Set name of <Parameter QKidneyc> to "blood fraction to kidney".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00027] to <Parameter QKidneyc "blood fraction to kidney">.
+[INFO] - Set unit of <Parameter VAdiposec> to [L/kg].
+[INFO] - Set name of <Parameter VAdiposec> to "volume fraction of adipose tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00086] to <Parameter VAdiposec "volume fraction of adipose tissue">.
+[INFO] - Set unit of <Parameter MAc> to [L/kg].
+[INFO] - Set name of <Parameter MAc> to "Adipose mass".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00086] to <Parameter MAc "Adipose mass">.
+[INFO] - Set unit of <Parameter VLiverc> to [L/kg].
+[INFO] - Set name of <Parameter VLiverc> to "volume fraction of liver".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00078] to <Parameter VLiverc "volume fraction of liver">.
+[INFO] - Set unit of <Parameter VBloodc> to [L/kg].
+[INFO] - Set name of <Parameter VBloodc> to "volume fraction of blood".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00627] to <Parameter VBloodc "volume fraction of blood">.
+[INFO] - Set unit of <Parameter QAdipose> to [L/d].
+[INFO] - Set name of <Parameter QAdipose> to "plasma flow to adipose".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00032] to <Parameter QAdipose "plasma flow to adipose">.
+[INFO] - Set unit of <Parameter QAdiposec> to [UNITLESS].
+[INFO] - Set name of <Parameter QAdiposec> to "blood fraction to adipose tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00033] to <Parameter QAdiposec "blood fraction to adipose tissue">.
+[INFO] - Set unit of <Parameter VLiver> to [L].
+[INFO] - Set name of <Parameter VLiver> to "volume of liver".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00077] to <Parameter VLiver "volume of liver">.
+[INFO] - Set unit of <Parameter QRest> to [L/d].
+[INFO] - Set name of <Parameter QRest> to "plasma flow to rest of the body".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00050] to <Parameter QRest "plasma flow to rest of the body">.
+[INFO] - Set unit of <Parameter QLiver> to [L/d].
+[INFO] - Set name of <Parameter QLiver> to "plasma flow to liver".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00024] to <Parameter QLiver "plasma flow to liver">.
+[INFO] - Set unit of <Parameter QLiverc> to [UNITLESS].
+[INFO] - Set name of <Parameter QLiverc> to "blood fraction to liver".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00025] to <Parameter QLiverc "blood fraction to liver">.
+[INFO] - Set unit of <Parameter PIntestine> to [UNITLESS].
+[INFO] - Set name of <Parameter PIntestine> to "Partition coefficient plasma / intestine tissue".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00168] to <Parameter PIntestine "Partition coefficient plasma / intestine tissue">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Parameter PIntestine "Partition coefficient plasma / intestine tissue">.
+[INFO] - Set unit of <Parameter PKidney> to [UNITLESS].
+[INFO] - Set name of <Parameter PKidney> to "Partition coefficient plasma / kidney".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00171] to <Parameter PKidney "Partition coefficient plasma / kidney">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Parameter PKidney "Partition coefficient plasma / kidney">.
+[INFO] - Set unit of <Parameter PLiver> to [UNITLESS].
+[INFO] - Set name of <Parameter PLiver> to "Partition coefficient plasma / liver".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00170] to <Parameter PLiver "Partition coefficient plasma / liver">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Parameter PLiver "Partition coefficient plasma / liver">.
+[INFO] - Set unit of <Parameter PAdipose> to [UNITLESS].
+[INFO] - Set name of <Parameter PAdipose> to "Partition coefficient plasma / adipose".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00174] to <Parameter PAdipose "Partition coefficient plasma / adipose">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Parameter PAdipose "Partition coefficient plasma / adipose">.
+[INFO] - Set unit of <Parameter PRest> to [UNITLESS].
+[INFO] - Set name of <Parameter PRest> to "Partition coefficient plasma / Restbody".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00518] to <Parameter PRest "Partition coefficient plasma / Restbody">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Parameter PRest "Partition coefficient plasma / Restbody">.
+[INFO] - Set unit of <Parameter CL_menses> to [L/d].
+[INFO] - Set name of <Parameter CL_menses> to "Plasma menstrual loss".
+[INFO] - Set unit of <Parameter GFR> to [L/d].
+[INFO] - Set name of <Parameter GFR> to "glomerular filtration rate".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00065] to <Parameter GFR "glomerular filtration rate">.
+[INFO] - Set unit of <Parameter QUrine> to [L/d].
+[INFO] - Set name of <Parameter QUrine> to "Urine secretion flow".
+[INFO] - Set unit of <Parameter QTubule> to [L/d].
+[INFO] - Set name of <Parameter QTubule> to "proximaltubule fluid flow".
+[INFO] - Set unit of <Parameter fup> to [UNITLESS].
+[INFO] - Set name of <Parameter fup> to "fraction unbound in plasma".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00591] to <Parameter fup "fraction unbound in plasma">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Parameter fup "fraction unbound in plasma">.
+[INFO] - Add unit definition [/d].
+[INFO] - Set unit of <Parameter kfe> to [/d].
+[INFO] - Set name of <Parameter kfe> to "fecal excretion".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00230] to <Parameter kfe "fecal excretion">.
+[INFO] - Add [BQB_IS] resource [http://purl.obolibrary.org/obo/CHEBI_35549] to <Parameter kfe "fecal excretion">.
+[INFO] - Set unit of <Parameter VKidney_proximal_tubulec> to [UNITLESS].
+[INFO] - Set name of <Parameter VKidney_proximal_tubulec> to "Volume fraction of proximal tubule with respect to kidney volume".
+[INFO] - Set unit of <Parameter VKidney_proximal_tubule_tissuec> to [UNITLESS].
+[INFO] - Set name of <Parameter VKidney_proximal_tubule_tissuec> to "Volume fraction of proximal tubule tissue with respect to proximal tubule volume".
+[INFO] - Set unit of <Parameter VKidney_proximal_tubule_lumenc> to [UNITLESS].
+[INFO] - Set name of <Parameter VKidney_proximal_tubule_lumenc> to "Volume fraction of proximal tubule lumen with respect to proximal tubule volume".
+[INFO] - Set unit of <Parameter VKidney_rest_lumenc> to [UNITLESS].
+[INFO] - Set name of <Parameter VKidney_rest_lumenc> to "Volume fraction of rest kidney lumen rest kidney volume".
+[INFO] - Set unit of <Parameter VKidney_proximal_tubule> to [L].
+[INFO] - Set name of <Parameter VKidney_proximal_tubule> to "Proximal tubule volume".
+[INFO] - Set unit of <Parameter PIntestinec> to [UNITLESS].
+[INFO] - Set name of <Parameter PIntestinec> to "Partition coefficient plasma / intestine tissue before unbound-fraction adjustment".
+[INFO] - Set unit of <Parameter PKidneyc> to [UNITLESS].
+[INFO] - Set name of <Parameter PKidneyc> to "Partition coefficient plasma / kidney before unbound-fraction adjustment".
+[INFO] - Set unit of <Parameter PLiverc> to [UNITLESS].
+[INFO] - Set name of <Parameter PLiverc> to "Partition coefficient plasma / liver before unbound-fraction adjustment".
+[INFO] - Set unit of <Parameter PAdiposec> to [UNITLESS].
+[INFO] - Set name of <Parameter PAdiposec> to "Partition coefficient plasma / adipose before unbound-fraction adjustment".
+[INFO] - Set unit of <Parameter PRestc> to [UNITLESS].
+[INFO] - Set name of <Parameter PRestc> to "Partition coefficient plasma / restbody before unbound-fraction adjustment".
+[ERROR] - Failed to set unit [cm^2/kg]: unknown unit definition!
+[INFO] - Set name of <Parameter SA_SIc> to "Intestinal surface area per kg body weight".
+[INFO] - Add unit definition [cm^2].
+[INFO] - Set unit of <Parameter SA_SI> to [cm^2].
+[INFO] - Set name of <Parameter SA_SI> to "Intestinal surface area".
+[INFO] - Add unit definition [cm/d].
+[INFO] - Set unit of <Parameter Papp_SI> to [cm/d].
+[INFO] - Set name of <Parameter Papp_SI> to "Intestinal apparent permeability".
+[INFO] - Set unit of <Parameter CL_I_passive> to [L/d].
+[INFO] - Set name of <Parameter CL_I_passive> to "Intestinal passive transport clearance".
+[INFO] - Add unit definition [L/d/kg].
+[INFO] - Set unit of <Parameter CL_OATP2B1_Ic> to [L/d/kg].
+[INFO] - Set name of <Parameter CL_OATP2B1_Ic> to "Intestinal OATP2B1 transport clearance per kg tissue".
+[INFO] - Set unit of <Parameter CL_OATP2B1_I> to [L/d].
+[INFO] - Set name of <Parameter CL_OATP2B1_I> to "Intestinal OATP2B1 transport clearance".
+[INFO] - Set unit of <Parameter CL_I> to [L/d].
+[INFO] - Set name of <Parameter CL_I> to "Intestinal net uptake clearance".
+[INFO] - Set unit of <Parameter CL_OATP1B1c> to [L/d/kg].
+[INFO] - Set name of <Parameter CL_OATP1B1c> to "Liver OATP1B1 transport clearance per kg tissue".
+[INFO] - Set unit of <Parameter CL_OATP1B1> to [L/d].
+[INFO] - Set name of <Parameter CL_OATP1B1> to "Liver OATP1B1 transport clearance".
+[INFO] - Set unit of <Parameter CL_OATP1B3c> to [L/d/kg].
+[INFO] - Set name of <Parameter CL_OATP1B3c> to "Liver OATP1B3 transport clearance per kg tissue".
+[INFO] - Set unit of <Parameter CL_OATP1B3> to [L/d].
+[INFO] - Set name of <Parameter CL_OATP1B3> to "Liver OATP1B3 transport clearance".
+[INFO] - Set unit of <Parameter CL_OATP2B1_Lc> to [L/d/kg].
+[INFO] - Set name of <Parameter CL_OATP2B1_Lc> to "Liver OATP2B1 transport clearance per kg tissue".
+[INFO] - Set unit of <Parameter CL_OATP2B1_L> to [L/d].
+[INFO] - Set name of <Parameter CL_OATP2B1_L> to "Liver OATP2B1 transport clearance".
+[INFO] - Set unit of <Parameter CL_NTCPc> to [L/d/kg].
+[INFO] - Set name of <Parameter CL_NTCPc> to "Liver NTCP transport clearance per kg tissue".
+[INFO] - Set unit of <Parameter CL_NTCP> to [L/d].
+[INFO] - Set name of <Parameter CL_NTCP> to "Liver NTCP transport clearance".
+[INFO] - Set unit of <Parameter CL_BSEPc> to [L/d/kg].
+[INFO] - Set name of <Parameter CL_BSEPc> to "Liver BSEP excretion clearance per kg tissue".
+[INFO] - Set unit of <Parameter CL_excretion_L> to [L/d].
+[INFO] - Set name of <Parameter CL_excretion_L> to "Liver BSEP excretion clearance".
+[INFO] - Set unit of <Parameter CL_L> to [L/d].
+[INFO] - Set name of <Parameter CL_L> to "Net liver transport clearance".
+[INFO] - Set unit of <Parameter CL_OAT3c> to [L/d/kg].
+[INFO] - Set name of <Parameter CL_OAT3c> to "Kidney OAT3 transport clearance per kg tissue".
+[INFO] - Set unit of <Parameter CL_OAT3> to [L/d].
+[INFO] - Set name of <Parameter CL_OAT3> to "Kidney OAT3 transport clearance".
+[INFO] - Set unit of <Parameter fu_L_ec> to [UNITLESS].
+[INFO] - Set name of <Parameter fu_L_ec> to "fraction unbound in liver extracellular space".
+[INFO] - Set unit of <Parameter fu_PT_ec> to [UNITLESS].
+[INFO] - Set name of <Parameter fu_PT_ec> to "fraction unbound in proximal tubule extracellular space".
+[INFO] - Set unit of <Parameter PMR_PTL> to [UNITLESS].
+[INFO] - Set name of <Parameter PMR_PTL> to "plasma to proximal tubule lumen albumin ratio".
+[INFO] - Set unit of <Parameter PMR_L_ec> to [UNITLESS].
+[INFO] - Set name of <Parameter PMR_L_ec> to "plasma to liver albumin ratio".
+[INFO] - Set unit of <Parameter PMR_PT_ec> to [UNITLESS].
+[INFO] - Set name of <Parameter PMR_PT_ec> to "plasma to liver albumin ratio".
+[INFO] - Set unit of <Parameter fu_PTL> to [UNITLESS].
+[INFO] - Set name of <Parameter fu_PTL> to "fraction unbound in proximal tubule lumen".
+[INFO] - Set unit of <Parameter CL_OAT1c> to [L/d/kg].
+[INFO] - Set name of <Parameter CL_OAT1c> to "Kidney OAT1 transport clearance per kg tissue".
+[INFO] - Set unit of <Parameter CL_OAT1> to [L/d].
+[INFO] - Set name of <Parameter CL_OAT1> to "Kidney OAT1 transport clearance".
+[INFO] - Set unit of <Parameter CL_OAT4c> to [L/d/kg].
+[INFO] - Set name of <Parameter CL_OAT4c> to "Kidney OAT4 transport clearance per kg tissue".
+[INFO] - Set unit of <Parameter CL_OAT4> to [L/d].
+[INFO] - Set name of <Parameter CL_OAT4> to "Kidney OAT4 transport clearance".
+[INFO] - Set unit of <Parameter CL_reabsorption> to [L/d].
+[INFO] - Set name of <Parameter CL_reabsorption> to "Net kidney reabsorption clearance limited to nonnegative values".
