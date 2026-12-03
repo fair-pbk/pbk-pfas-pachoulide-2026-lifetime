@@ -1,4 +1,30 @@
+# IDE
+.vscode/*
+
+# R
 .Rproj.user
 .Rhistory
-.RData
-.Ruserdata
+
+# Python
+*.pyc
+**/__pycache__
+.ipynb_checkpoints
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Log files
+*.log
+
+# Cache files
+.cache/
+
+# Folders
+validation/outputs
+parametrisations/exports
