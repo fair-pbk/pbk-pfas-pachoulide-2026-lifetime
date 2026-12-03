@@ -25,7 +25,9 @@ scenarios:
         time: 0
         interval: 1
     parameters:
+      AgeInit: 0 
       BWRef: 64.4
+      AgeRef: 40
     outputs:
       - id: AIntestine_lumen
         label: Amount in intestinal lumen
@@ -51,6 +53,21 @@ scenarios:
       - id: AKidney_rest_lumen
         label: Amount in kidney rest lumen
         output: AKidney_rest_lumen
+      - id: VKidney
+        label: Volume of kidney
+        output: VKidney
+      - id: BW
+        label: BW of the individual
+        output: BW
+      - id: Age
+        label: Age of the individual
+        output: Age
+      - id: QC
+        label: QC of the individual
+        output: QC
+      - id: AgeRef
+        label: AgeRef of the individual
+        output: AgeRef
       - id: AAdipose
         label: Amount in adipose
         output: AAdipose

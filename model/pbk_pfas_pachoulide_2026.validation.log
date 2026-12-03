@@ -6,6 +6,9 @@ Reference: L3V2 Section 4.7.3
  The <parameter> with id 'SA_SIc' does not have a 'units' attribute.
 
 [WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
+ The units of the <initialAssignment> <math> expression '1 / 2' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
+
+[WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
  The units of the <rateRule> <math> expression '1 / 365' cannot be fully checked. Unit consistency reported as either no errors or further unit errors related to this object may not be accurate.
 
 [WARNING] - In situations where a mathematical expression contains literal numbers or parameters whose units have not been declared, it is not possible to verify accurately the consistency of the units in the expression. 
@@ -115,6 +118,7 @@ Reference: L3V2 Section 4.9.3
 [ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [BWRef].
 [ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [BWBirth].
 [WARNING] - No BQM_IS annotation found refering to a PBPKO term for internal parameter [deltaBW].
+[ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [QCc].
 [ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [VLiver_icc].
 [ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [VLiver_ecc].
 [ERROR] - No BQM_IS annotation found refering to a PBPKO term for parameter [VKidney_proximal_tubulec].
