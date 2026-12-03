@@ -1,4 +1,4 @@
-[INFO] - Start model annoation: total 236 annotation records
+[INFO] - Start model annoation: total 238 annotation records
 [INFO] - Set model substances unit [ug].
 [INFO] - Set model extent unit [ug].
 [INFO] - Set model time unit [d].
@@ -158,9 +158,12 @@
 [INFO] - Set unit of <Parameter BW> to [kg].
 [INFO] - Set name of <Parameter BW> to "body weight".
 [INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00008] to <Parameter BW "body weight">.
+[INFO] - Add unit definition [L/d/kg^0.75].
+[INFO] - Set unit of <Parameter QCc> to [L/d/kg^0.75].
+[INFO] - Set name of <Parameter QCc> to "Plasma cardiac output".
 [INFO] - Set unit of <Parameter QC> to [L/d].
-[INFO] - Set name of <Parameter QC> to "Plasma cardiac output".
-[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00528] to <Parameter QC "Plasma cardiac output">.
+[INFO] - Set name of <Parameter QC> to "Plasma cardiac output adjusted for body weight".
+[INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00528] to <Parameter QC "Plasma cardiac output adjusted for body weight">.
 [INFO] - Set unit of <Parameter HCT> to [UNITLESS].
 [INFO] - Set name of <Parameter HCT> to "hematocrit".
 [INFO] - Add [BQM_IS] resource [http://purl.obolibrary.org/obo/PBPKO_00527] to <Parameter HCT "hematocrit">.

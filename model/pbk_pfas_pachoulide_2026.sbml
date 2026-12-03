@@ -185,6 +185,13 @@
           <unit kind="second" exponent="1" scale="0" multiplier="31557600"/>
         </listOfUnits>
       </unitDefinition>
+      <unitDefinition id="L_PER_DAY_PER_KiloGM0P75">
+        <listOfUnits>
+          <unit kind="litre" exponent="1" scale="0" multiplier="1"/>
+          <unit kind="second" exponent="-1" scale="0" multiplier="86400"/>
+          <unit kind="gram" exponent="-0.75" scale="3" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
       <unitDefinition id="PER_DAY">
         <listOfUnits>
           <unit kind="second" exponent="-1" scale="0" multiplier="86400"/>
@@ -632,7 +639,7 @@
     </listOfSpecies>
     <listOfParameters>
       <parameter id="AgeRef" name="current age of reference indvididual in simulation" value="30" units="YR" constant="true"/>
-      <parameter id="AgeInit" name="age at start of simulation" value="30" units="YR" constant="true"/>
+      <parameter id="AgeInit" name="age at start of simulation" units="YR" constant="true"/>
       <parameter metaid="meta_Age" id="Age" name="age during simulation" units="YR" constant="false">
         <annotation>
           <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
@@ -662,7 +669,8 @@
           </rdf:RDF>
         </annotation>
       </parameter>
-      <parameter metaid="meta_QC" id="QC" name="Plasma cardiac output" value="5388.262" units="L_PER_DAY" constant="true">
+      <parameter id="QCc" name="Plasma cardiac output" value="300" units="L_PER_DAY_PER_KiloGM0P75" constant="true"/>
+      <parameter metaid="meta_QC" id="QC" name="Plasma cardiac output adjusted for body weight" units="L_PER_DAY" constant="false">
         <annotation>
           <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
             <rdf:Description rdf:about="#meta_QC">
@@ -1266,6 +1274,15 @@
       <parameter id="CL_reabsorption" name="Net kidney reabsorption clearance limited to nonnegative values" units="L_PER_DAY" constant="false"/>
     </listOfParameters>
     <listOfInitialAssignments>
+      <initialAssignment symbol="AgeInit">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <cn type="integer"> 1 </cn>
+            <cn type="integer"> 2 </cn>
+          </apply>
+        </math>
+      </initialAssignment>
       <initialAssignment symbol="Age">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <ci> AgeInit </ci>
@@ -1359,6 +1376,19 @@
               <ci> f_BW </ci>
               <ci> Age </ci>
               <ci> BWBirth </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="QC">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> QCc </ci>
+            <apply>
+              <power/>
+              <ci> BW </ci>
+              <cn> 0.75 </cn>
             </apply>
           </apply>
         </math>

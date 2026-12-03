@@ -25,7 +25,9 @@ scenarios:
         time: 0
         interval: 1
     parameters:
+      AgeInit: 0 
       BWRef: 64.4
+      AgeRef: 30
     outputs:
       - id: AIntestine_lumen
         label: Amount in intestinal lumen

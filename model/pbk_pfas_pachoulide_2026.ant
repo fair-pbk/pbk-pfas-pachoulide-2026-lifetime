@@ -28,7 +28,7 @@ model pbk_pfas_pachoulide_2026()
 
   // Parameter definitions
   AgeRef = 30         # reference age [yr]
-  AgeInit = 30        # age at start of simulation [yr]
+  AgeInit = 1/2        # age at start of simulation [yr]
   Age = AgeInit       # age during simulation [yr]
   Age' = 1/365        # Age increase [yr/d]
 
@@ -37,8 +37,9 @@ model pbk_pfas_pachoulide_2026()
   deltaBW := BWRef / f_BW(AgeRef, BWBirth)  # individual deviation of nominal BW [-]
   BW := deltaBW * f_BW(Age, BWBirth)        # body weight during simulation [kg]
 
-  QC = 5388.262    # cardiac output; L/d
-  HCT = 0.3645      # hematocrit 
+  QCc = 300           # cardiac output; L/d/kg^0.75
+  QC := QCc*BW^0.75   # Cardiac output adjusted for BW [L/d]
+  HCT = 0.3645        # hematocrit 
 
   # Compartment volume fractions
   VIntestine_lumenc = 0.038     # Intenstinal lumen volume fraction; L/kg bw
